@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Uygulamayı kullanabilecek e-postalar (küçük harfle)
+    function member() {
+      return request.auth != null && request.auth.token.email in [
+        'SAHIP@ornek.com',
+        'BERIL@ornek.com',
+        'SERAP@ornek.com'
+      ];
+    }
+    // Hedefleri ve ayarları değiştirebilecek tek kişi
+    function owner() {
+      return request.auth != null && request.auth.token.email == 'SAHIP@ornek.com';
+    }
+    match /{coll}/{id} {
+      allow read: if member();
+      allow write: if member() && !(coll in ['targets', 'config']);
+    }
+    match /targets/{id} { allow write: if owner(); }
+    match /config/{id}  { allow write: if owner(); }
+  }
+}
