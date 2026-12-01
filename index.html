@@ -341,7 +341,7 @@ const $=s=>document.querySelector(s);
 const ic=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const I={home:ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'),lead:ic('<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 7v6M16 10h6"/>'),cust:ic('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.5a4 4 0 0 1 0 7M18.5 15a6 6 0 0 1 3.5 6"/>'),call:ic('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'),cal:ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),wa:ic('<path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3.5 20l1.2-4.1a8.5 8.5 0 1 1 15.8-4.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5"/>'),bell:ic('<path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/>'),doc:ic('<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),l:ic('<path d="M15 6l-6 6 6 6"/>'),r:ic('<path d="M9 6l6 6-6 6"/>'),ok:ic('<path d="M5 12.5l4.5 4.5L19 7"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),set:ic('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),pin:ic('<path d="M12 21s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'),search:ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')};
 const NAV=[['home','Özet','home'],['leads','Adaylar','lead'],['custs','Müşteriler','cust'],['calls','Aramalar','call'],['cal','Takvim','cal']];
-const LEAD_ST=[['new','Yeni'],['called','Arandı'],['appt','Randevu'],['lost','Olumsuz']];
+const LEAD_ST=[['new','Temas Kurulmadı'],['called','Arandı'],['appt','Randevu'],['lost','Olumsuz']];
 const stOf=p=>p.stage==='offer'?'appt':(p.stage||'new');
 const LS={...Object.fromEntries(LEAD_ST),offer:'Randevu'};
 const POT=[['high','Yüksek potansiyel'],['mid','Belirsiz'],['neg','Olumsuz']],PL=Object.fromEntries(POT);
@@ -406,7 +406,7 @@ const dueAppts=()=>APPTS.filter(a=>a.status==='planned'&&a.date===TODAY());
 /* ---------- shared bits ---------- */
 function callBtns(p){const n=digits(p.phone);if(!n)return '';return `<a class="ib wa" href="https://wa.me/${esc(waNum(n))}" target="_blank" rel="noopener noreferrer" data-wacopy="${esc(p.phone||n)}" aria-label="${esc(p.name)} WhatsApp">${I.wa}</a><a class="ib" href="tel:${esc(n)}" data-call="${esc(p.id)}" aria-label="${esc(p.name)} ara">${I.call}</a>`}
 function pRow(p,sub,by){return `<div class="row tap" data-open="${esc(p.id)}"><span class="ca">${esc(ini(p.name))}</span><div class="rmain"><div class="rt">${esc(p.name)}</div><div class="rs">${esc(sub)}</div></div>${by===false?'':byLine(p.createdBy,'ekledi')}${callBtns(p)}</div>`}
-const leadSub=p=>(LS[p.stage||'new']||'Yeni')+', '+(p.lastCall?'son arama '+agoD(p.lastCall):'hiç aranmadı');
+const leadSub=p=>(LS[p.stage||'new']||'Temas Kurulmadı')+', '+(p.lastCall?'son arama '+agoD(p.lastCall):'hiç aranmadı');
 const custSub=p=>{const s=SALES.filter(x=>x.cid===p.id);return s.length?s.map(x=>pkgName(x)).join(', '):'Poliçe kaydı yok'};
 const emptyBox=(t,p,btn)=>`<div class="empty"><b>${t}</b>${p?`<div>${p}</div>`:''}${btn||''}</div>`;
 const tgtFor=m=>{if(TGT[m])return TGT[m];const k=Object.keys(TGT).filter(x=>/^\d{4}-\d{2}$/.test(x)&&x<m).sort().pop();return k?TGT[k]:{}};
